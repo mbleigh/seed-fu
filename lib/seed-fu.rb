@@ -31,6 +31,8 @@ module SeedFu
 end
 
 # @public
-class ActiveRecord::Base
-  extend SeedFu::ActiveRecordExtension
+ActiveSupport.on_load(:active_record) do
+  class ActiveRecord::Base
+    extend SeedFu::ActiveRecordExtension
+  end
 end
